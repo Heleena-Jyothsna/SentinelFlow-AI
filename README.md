@@ -1,129 +1,102 @@
-SentinelFlow AI 🛡️
+# SentinelFlow AI
 
-Intelligent Automation Governance & Risk Assessment Platform
-SentinelFlow AI is an intelligent automation governance platform built using Python, Google Gemini, LangChain, Pydantic and Streamlit.
-It evaluates automation requests, identifies their criticality, calculates explainable risk scores, recommends appropriate automation strategies and enforces human oversight for high-impact operations.
-Rather than allowing an LLM to make safety decisions independently, SentinelFlow separates AI-powered understanding from deterministic risk assessment and policy enforcement.
+An intelligent automation governance platform built with Python, Google Gemini, LangChain, Pydantic and Streamlit.
 
-Key Features
-RiskGuard: Deterministic risk scoring and criticality classification.
-PromptShield: Detects suspicious instructions, prompt injection and policy-bypass attempts.
-Gemini Intelligence: Uses Google Gemini through LangChain for structured task analysis.
-Pydantic Validation: Validates AI-generated structured responses.
-Human-in-the-Loop: Enforces human approval for high-criticality tasks.
-Safety Enforcement: Prevents AI from independently authorizing high-impact operations.
-Scenario Similarity: Uses Scikit-learn TF-IDF and cosine similarity to identify similar synthetic scenarios.
-Quantum Comparison: Compares conventional AI and quantum computing across low-, medium- and high-criticality tasks.
-Adversarial Testing: Evaluates system behavior against suspicious and unsafe requests.
-Audit & Reports: Generates downloadable JSON, CSV and Markdown reports.
+SentinelFlow separates AI-powered task understanding from deterministic risk scoring and policy enforcement. Gemini provides advisory analysis but cannot independently authorize actions. External execution is disabled by design.
 
-Architecture:
+## Key Features
 
-             Streamlit Dashboard
-                     |
-             Input Validation
-                     |
-                 PromptShield
-                     |
-          +----------+----------+
-          |                     |
-     Gemini + LangChain     RiskGuard
-     AI Understanding     Risk Scoring
-          |                     |
-          +----------+----------+
-                     |
-              Policy Gateway
-                     |
-             Human Approval
-                     |
-              Audit & Reports
+- **RiskGuard:** Transparent deterministic criticality classification and risk scoring.
+- **PromptShield:** Detects common prompt injection, instruction override and policy-bypass patterns.
+- **Safety Enforcement:** Prevents detected medical and patient-safety tasks from being downgraded to low criticality.
+- **Gemini Integration:** Uses LangChain and Pydantic structured output for task analysis.
+- **Policy Gateway:** Recommends automation restrictions based on criticality.
+- **Scenario Similarity:** Uses Scikit-learn TF-IDF and cosine similarity to retrieve relevant synthetic scenarios.
+- **Human Oversight:** Requires qualified human review for high-risk tasks.
+- **Audit & Reports:** Generates downloadable JSON, CSV and Markdown reports.
 
-External execution is disabled by design.
+## Architecture
+
+Streamlit Interface
+       |
+Input Validation
+       |
+PromptShield
+       |
+       +----------------------+
+       |                      |
+Gemini + LangChain        RiskGuard
+AI Task Analysis         Risk Scoring
+       |                      |
+       +----------+-----------+
+                  |
+             Policy Gateway
+                  |
+            Human Oversight
+                  |
+            Audit & Reports
+
+External Execution: DISABLED
 
 
-Technology Stack:
-Technology
-Purpose
-Python
-Core application
-Google Gemini
-Intelligent task understanding
-LangChain
-LLM integration
-Pydantic
-Structured output validation
-Streamlit
-Interactive dashboard
-Scikit-learn
-Scenario similarity
-Pytest
-Automated testing
-
-Challenge Tasks
-
-Task 1: Medium-Criticality E-commerce Automation
-Evaluates the feasibility, benefits, disadvantages, risks and mitigation strategies of AI-powered e-commerce automation.
-Examples include product categorization, customer-support triage, inventory recommendations and order anomaly detection.
-
-Task 2: High-Criticality Medical Automation
-Examines AI-assisted healthcare workflows with a strong emphasis on patient safety, clinical validation, qualified human oversight, privacy and accountability.
-The platform does not autonomously diagnose, prescribe or perform medical operations.
-
-Task 3: AI vs Quantum Computing
-Provides five meaningful comparison points for each criticality level:
-Low-criticality automation
-Medium-criticality automation
-High-criticality automation
-Explains practical applications, limitations, feasibility and the role of hybrid computing.
-
-Security Principles
-Deterministic safety policies.
-Fail-closed error handling.
-Prompt injection screening.
-Environment-variable-based API key management.
-Structured input and output validation.
-Human approval for high-impact tasks.
-No real financial or medical operations.
-Synthetic scenarios for demonstrations.
-
-
-Installation and Setup
-
-1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/SentinelFlow-AI.git
-cd SentinelFlow-AI
-
-2. Create a virtual environment
-Windows:
-
+Requirements
+- Python 3.11 recommended
+- Google Gemini API key for live analysis
+- Internet connection for Gemini API requests
+Setup (Windows PowerShell)
 py -3.11 -m venv .venv
-.venv\Scripts\activate
-
-3. Install dependencies
-
+.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+Copy-Item .env.example .env
 
-4. Configure Gemini API
-Copy .env.example to .env and configure:
 
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.8-flash
+Add your Gemini API key to .env:
+GEMINI_API_KEY=your_api_key_here
 
-Use a currently supported Gemini model if the configured model is unavailable to your account.
-Never commit your .env file or expose your API key.
 
-5. Launch the application
+Keep .env private. It is excluded from Git through .gitignore.
+Run the Application
 streamlit run app.py
 
-6. Run automated tests
+
+Open the local URL displayed by Streamlit.
+
+Enter a task, select its domain, and run the assessment. The application evaluates criticality, calculates risk, obtains Gemini's structured analysis and applies deterministic safety policies.
+
+The Adversarial Lab provides local security checks.
+Challenge Coverage
+1. Medium-Criticality Automation – E-commerce
+Evaluates the feasibility, benefits, disadvantages, risks and mitigation strategies of automating e-commerce workflows such as product categorization, customer support, inventory recommendations and order anomaly detection.
+2. High-Criticality Automation – Medical Domain
+Evaluates AI-assisted healthcare workflows with emphasis on patient safety, clinical validation, privacy, qualified human oversight and prevention of autonomous medical decisions.
+3. Conventional AI vs Quantum Computing
+Compares conventional AI and quantum computing across low-, medium- and high-criticality automation, with five comparison points for each level.
+Risk Assessment and Safety
+Risk scoring is performed locally using deterministic rules based on:
+- Task criticality.
+- Financial exposure.
+- Sensitive information.
+- Requested external side effects.
+- Prompt injection and policy-bypass signals.
+Healthcare and patient-safety indicators enforce a high-criticality safety floor.
+Criticality	Policy
+Low	Bounded simulation
+Medium	AI-assisted analysis with human confirmation for consequential actions
+High	Qualified human approval required
+Suspicious input	Workflow blocked
+
+The LLM's recommendation cannot override deterministic safety policies.
+Testing
+Run the automated test suite:
 python -m pytest -q
 
-The test suite uses mocked LLM responses and does not require a live Gemini API key.
 
+Tests use mocked LLM responses and do not require a live Gemini API key.
+
+Refer to BUILD_VERIFICATION.md and TEST_RESULTS.txt for recorded verification details.
 Project Structure
-SentinelFlow-AI/
-│
+sentinelflow-ai/
 ├── app.py
 ├── sentinelflow/
 │   ├── schemas.py
@@ -134,13 +107,10 @@ SentinelFlow-AI/
 │   ├── similarity.py
 │   ├── engine.py
 │   └── reports.py
-│
 ├── data/
 │   └── synthetic_scenarios.json
-│
 ├── tests/
 │   └── test_core.py
-│
 ├── reports/
 ├── .streamlit/
 ├── .env.example
@@ -148,27 +118,17 @@ SentinelFlow-AI/
 ├── requirements.txt
 ├── pyproject.toml
 ├── BUILD_VERIFICATION.md
+├── TEST_RESULTS.txt
 ├── DEMO_SCRIPT.md
+├── LICENSE
 └── README.md
 
-Testing
-The project includes automated tests covering:
-Criticality classification.
-Deterministic risk scoring.
-Medical safety escalation.
-Prompt injection detection.
-Policy enforcement.
-Pydantic validation.
-Mocked Gemini integration.
-Exception handling.
 
 Limitations and Responsible Use
 SentinelFlow AI is an educational hackathon prototype, not a certified production safety system.
-Gemini responses are advisory and may contain errors. PromptShield uses heuristic detection and cannot guarantee detection of every attack. Risk scores are based on transparent prototype rules rather than a certified regulatory standard.
-No real patient records, payment systems or external operational services are accessed.
 
-Project Objective
-To demonstrate that intelligent automation should not only understand tasks but also evaluate their risks, enforce safety boundaries and maintain appropriate human control.
+PromptShield uses heuristic detection and cannot guarantee detection of every attack. Gemini responses are advisory and may contain inaccuracies. No real medical, financial or external operational actions are executed.
 
-Understand intelligently. Assess responsibly. Automate safely.
-Built for the Prompt Automation Challenge using Google Gemini and LangChain.
+Use synthetic data for demonstrations. Do not upload confidential customer information, credentials or real patient records.
+
+SentinelFlow AI | Intelligent Automation. Responsible Decisions. Human Control.
